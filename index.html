@@ -1,153 +1,360 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Employment Portal</title>
-    <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerConnect | Employment Platform</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <h1>CareerConnect</h1>
-        <p>Your gateway to new job opportunities</p>
-    </header>
+  <header class="navbar">
+    <a href="#" class="logo">Career<span>Connect</span></a>
 
-    <!-- Search & Filter Section -->
-    <section class="controls">
-        <input id="searchBox" type="text" placeholder="Search jobs...">
-        
-        <select id="locationFilter">
-            <option value="">All Locations</option>
-            <option value="Remote">Remote</option>
-            <option value="Kampala">Kampala</option>
-            <option value="Mbarara">Mbarara</option>
-            <option value="Mukono">Mukono</option>
-        </select>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      ☰
+    </button>
 
-        <select id="categoryFilter">
-            <option value="">All Categories</option>
-            <option value="Technology">Technology</option>
-            <option value="Marketing">Marketing</option>
-            <option value="Finance">Finance</option>
-        </select>
+    <nav id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#jobs">Find Jobs</a>
+      <a href="#post-job">Post a Job</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <div class="role-control">
+      <label for="roleSelect">View as:</label>
+      <select id="roleSelect">
+        <option value="seeker">Job Seeker</option>
+        <option value="employer">Employer</option>
+        <option value="admin">Administrator</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">YOUR FUTURE STARTS HERE</p>
+        <h1>Find the right job.<br>Build your future.</h1>
+        <p>
+          CareerConnect connects talented job seekers with employers
+          looking for the right people.
+        </p>
+        <a href="#jobs" class="btn primary-btn">Explore Jobs</a>
+      </div>
     </section>
 
-    <!-- Job Listings -->
-    <section id="jobList" class="job-list"></section>
-
-    <!-- Job Details Modal -->
-    <div id="jobModal" class="modal">
-        <div class="modal-content">
-            <span id="closeModal" class="close">&times;</span>
-            <h2 id="modalTitle"></h2>
-            <p id="modalCompany"></p>
-            <p id="modalLocation"></p>
-            <p id="modalDescription"></p>
-            <button class="apply-btn">Apply Now</button>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-    <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-      margin: 0;
-      padding: 0;
-    }
-    header {
-      background: #333;
-      color: #fff;
-      padding: 15px;
-      text-align: center;
-    }
-    .container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      padding: 20px;
-    }
-    .card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    }
-    .card h3 {
-      margin: 0;
-    }
-    .skills {
-      margin-top: 10px;
-    }
-    .skill {
-      display: inline-block;
-      background: #007BFF;
-      color: #fff;
-      padding: 5px 10px;
-      border-radius: 5px;
-      margin: 3px;
-      font-size: 12px;
-    }
-    .available {
-      color: green;
-      font-weight: bold;
-    }
-    .unavailable {
-      color: red;
-      font-weight: bold;
-    }
-    </style>
-
-    <!--Employees-->
-</head>
-<body>
-
-<header>
-  <h1>Employee Showcase</h1>
-  <p>Available employees and their skills</p>
-</header>
-
-<div class="container" id="employeeContainer"></div>
-
-<script>
-  const employees = [
-    {
-      name: "John Doe",
-      skills: ["HTML", "CSS", "JavaScript"],
-      available: true
-    },
-    {
-      name: "Jane Smith",
-      skills: ["Python", "Django"],
-      available: false
-    },
-    {
-      name: "Alex Johnson",
-      skills: ["React", "Node.js"],
-      available: true
-    }
-  ];
-
-  const container = document.getElementById('employeeContainer');
-
-  employees.forEach(emp => {
-    const card = document.createElement('div');
-    card.className = 'card';
-
-    card.innerHTML = `
-      <h3>${emp.name}</h3>
-      <p class="${emp.available ? 'available' : 'unavailable'}">
-        ${emp.available ? 'Available' : 'Unavailable'}
-      </p>
-      <div class="skills">
-        ${emp.skills.map(skill => `<span class="skill">${skill}</span>`).join('')}
+    <section class="stats-section">
+      <div class="stat-card">
+        <h2 id="totalJobs">0</h2>
+        <p>Available Jobs</p>
       </div>
-    `;
+      <div class="stat-card">
+        <h2 id="totalApplications">0</h2>
+        <p>Applications</p>
+      </div>
+      <div class="stat-card">
+        <h2 id="totalEmployers">0</h2>
+        <p>Employers</p>
+      </div>
+      <div class="stat-card">
+        <h2 id="totalUsers">0</h2>
+        <p>Registered Users</p>
+      </div>
+    </section>
 
-    container.appendChild(card);
-  });
-</script>
+    <!-- JOB SEEKER SECTION -->
+    <section class="section" id="jobs">
+      <div class="section-heading">
+        <p class="eyebrow">OPPORTUNITIES</p>
+        <h2>Find Your Next Job</h2>
+        <p>Search through available opportunities.</p>
+      </div>
+
+      <div class="search-panel">
+        <input type="search" id="searchBox" placeholder="Job title or keyword">
+        <input type="text" id="locationFilter" placeholder="Location">
+        <select id="categoryFilter">
+          <option value="">All Categories</option>
+          <option value="Technology">Technology</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Finance">Finance</option>
+          <option value="Education">Education</option>
+          <option value="Administration">Administration</option>
+        </select>
+        <select id="typeFilter">
+          <option value="">All Job Types</option>
+          <option value="Full-time">Full-time</option>
+          <option value="Part-time">Part-time</option>
+          <option value="Remote">Remote</option>
+          <option value="Internship">Internship</option>
+        </select>
+        <button class="btn primary-btn" id="searchBtn">Search</button>
+      </div>
+
+      <div class="job-list" id="jobList"></div>
+    </section>
+
+    <section class="section light-section" id="dashboard">
+      <div class="section-heading">
+        <p class="eyebrow">PERSONAL WORKSPACE</p>
+        <h2 id="dashboardTitle">Job Seeker Dashboard</h2>
+        <p id="dashboardDescription">Manage your job search activities.</p>
+      </div>
+
+      <!-- JOB SEEKER DASHBOARD -->
+      <div id="seekerDashboard" class="dashboard-content">
+        <h3 class="subheading">Available Jobs</h3>
+         <div id="seekerAvailableJobs" class="job-list"></div> 
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h3>Saved Jobs</h3>
+            <p class="big-number" id="savedCount">0</p>
+            <p>Jobs you have saved.</p>
+          </div>
+          <div class="dashboard-card">
+            <h3>My Applications</h3>
+            <p class="big-number" id="seekerApplicationCount">0</p>
+            <p>Jobs you have applied for.</p>
+          </div>
+        </div>
+
+        <h3 class="subheading">My Saved Jobs</h3>
+        <div id="savedJobsList" class="job-list"></div>
+
+        <h3 class="subheading">Application Tracking</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Job</th>
+                <th>Employer</th>
+                <th>Date Applied</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="seekerApplications"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- EMPLOYER DASHBOARD -->
+      <div id="employerDashboard" class="dashboard-content hidden">
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h3>My Job Posts</h3>
+            <p class="big-number" id="employerJobCount">0</p>
+            <p>Vacancies posted by you.</p>
+          </div>
+          <div class="dashboard-card">
+            <h3>Applications Received</h3>
+            <p class="big-number" id="employerApplicationCount">0</p>
+            <p>Applications for your jobs.</p>
+          </div>
+        </div>
+
+        <h3 class="subheading">Post a New Job</h3>
+        <form id="jobForm" class="form-card">
+          <div class="form-grid">
+            <div>
+              <label for="jobTitle">Job Title</label>
+              <input type="text" id="jobTitle" required placeholder="e.g. Web Developer">
+            </div>
+            <div>
+              <label for="companyName">Company Name</label>
+              <input type="text" id="companyName" required placeholder="Company name">
+            </div>
+            <div>
+              <label for="jobLocation">Location</label>
+              <input type="text" id="jobLocation" required placeholder="e.g. Kampala">
+            </div>
+            <div>
+              <label for="jobCategory">Category</label>
+              <select id="jobCategory" required>
+                <option value="">Choose category</option>
+                <option>Technology</option>
+                <option>Marketing</option>
+                <option>Finance</option>
+                <option>Education</option>
+                <option>Administration</option>
+              </select>
+            </div>
+            <div>
+              <label for="jobType">Job Type</label>
+              <select id="jobType" required>
+                <option value="">Choose job type</option>
+                <option>Full-time</option>
+                <option>Part-time</option>
+                <option>Remote</option>
+                <option>Internship</option>
+              </select>
+            </div>
+            <div>
+              <label for="jobSalary">Salary</label>
+              <input type="text" id="jobSalary" placeholder="e.g. Negotiable">
+            </div>
+          </div>
+
+          <label for="jobDescription">Job Description</label>
+          <textarea id="jobDescription" rows="5" required
+            placeholder="Describe the job responsibilities and requirements"></textarea>
+
+          <button type="submit" class="btn primary-btn">Submit Job for Approval</button>
+        </form>
+
+        <h3 class="subheading">Manage My Jobs</h3>
+        <div id="employerJobsList" class="management-list"></div>
+
+        <h3 class="subheading">Applications Received</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Applicant</th>
+                <th>Job</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="employerApplications"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN DASHBOARD -->
+      <div id="adminDashboard" class="dashboard-content hidden">
+        <div class="admin-notice">
+          <strong>Administrator workspace</strong>
+          <p>
+            Review platform activity and manage job listings, users and applications.
+          </p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dashboard-card">
+            <h3>Total Jobs</h3>
+            <p class="big-number" id="adminJobs">0</p>
+          </div>
+          <div class="dashboard-card">
+            <h3>Pending Approval</h3>
+            <p class="big-number" id="pendingJobs">0</p>
+          </div>
+          <div class="dashboard-card">
+            <h3>Applications</h3>
+            <p class="big-number" id="adminApplications">0</p>
+          </div>
+          <div class="dashboard-card">
+            <h3>Users</h3>
+            <p class="big-number" id="adminUsers">0</p>
+          </div>
+        </div>
+
+        <h3 class="subheading">Job Approval and Management</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminJobsList"></tbody>
+          </table>
+        </div>
+
+        <h3 class="subheading">User Management</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersList"></tbody>
+          </table>
+        </div>
+
+        <h3 class="subheading">All Applications</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Applicant</th>
+                <th>Job</th>
+                <th>Employer</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminApplicationsList"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">ABOUT US</p>
+        <h2>Connecting People to Opportunities</h2>
+        <p>
+          CareerConnect is an employment platform designed to connect job
+          seekers with employers. It provides tools for searching jobs,
+          submitting applications and managing recruitment activities.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- JOB DETAILS MODAL -->
+  <div class="modal hidden" id="jobModal">
+    <div class="modal-content">
+      <button class="close-btn" id="closeJobModal" aria-label="Close">&times;</button>
+      <div id="jobDetails"></div>
+    </div>
+  </div>
+
+  <!-- APPLICATION MODAL -->
+  <div class="modal hidden" id="applicationModal">
+    <div class="modal-content">
+      <button class="close-btn" id="closeApplicationModal" aria-label="Close">&times;</button>
+      <h2>Apply for Job</h2>
+      <p id="applicationJobTitle"></p>
+
+      <form id="applicationForm">
+        <input type="hidden" id="applicationJobId">
+
+        <label for="applicantName">Full Name</label>
+        <input type="text" id="applicantName" required placeholder="Your full name">
+
+        <label for="applicantEmail">Email Address</label>
+        <input type="email" id="applicantEmail" required placeholder="Your email">
+
+        <label for="applicantPhone">Phone Number</label>
+        <input type="tel" id="applicantPhone" required placeholder="Your phone number">
+
+        <label for="applicantCV">CV (PDF, DOC or DOCX)</label>
+        <input type="file" id="applicantCV" accept=".pdf,.doc,.docx">
+
+        <button type="submit" class="btn primary-btn">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 CareerConnect. All rights reserved.</p>
+    <p>Connecting talent with opportunity.</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
