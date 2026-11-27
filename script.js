@@ -1,8 +1,3 @@
-
-// ========================================
-// CAREERCONNECT - MAIN JAVASCRIPT
-// ========================================
-
 // STORAGE
 const STORAGE_KEYS = {
   jobs: "careerconnect_jobs",
@@ -162,9 +157,9 @@ function formatDate(date) {
   return new Date(date).toLocaleDateString();
 }
 
-// ========================================
+// 
 // JOB DISPLAY AND SEARCH
-// ========================================
+// 
 
 function renderJobs() {
   const keyword = document.getElementById("searchBox").value
@@ -240,9 +235,9 @@ document.getElementById("searchBtn").addEventListener("click", renderJobs);
     document.getElementById(id).addEventListener("change", renderJobs);
   });
 
-// ========================================
+// 
 // JOB DETAILS
-// ========================================
+// 
 
 function showJobDetails(id) {
   const job = jobs.find(item => item.id === id);
@@ -272,9 +267,9 @@ document.getElementById("closeJobModal").addEventListener("click", () => {
   jobModal.classList.add("hidden");
 });
 
-// ========================================
+// 
 // SAVE AND UNSAVE JOBS
-// ========================================
+// 
 
 function toggleSavedJob(id) {
   if (currentRole !== "seeker") {
@@ -293,9 +288,9 @@ function toggleSavedJob(id) {
   renderSeekerDashboard();
 }
 
-// ========================================
+// 
 // APPLICATION PROCESS
-// ========================================
+// 
 
 function openApplicationForm(id) {
   if (currentRole !== "seeker") {
@@ -428,9 +423,9 @@ document.getElementById("applicationForm")
     alert("Your application has been recorded successfully.");
   });
 
-// ========================================
+// 
 // JOB SEEKER DASHBOARD
-// ========================================
+//
 
 
 function renderSeekerDashboard() {
@@ -528,9 +523,9 @@ function renderSeekerDashboard() {
 }
 
 
-// ========================================
+// 
 // EMPLOYER: POST JOBS
-// ========================================
+// 
 
 document.getElementById("jobForm")
   .addEventListener("submit", function(event) {
@@ -563,9 +558,9 @@ document.getElementById("jobForm")
     alert("Your job has been submitted for administrator approval.");
   });
 
-// ========================================
+// 
 // EMPLOYER DASHBOARD
-// ========================================
+// 
 
 function renderEmployerDashboard() {
   const employerJobs = jobs.filter(job =>
@@ -638,9 +633,9 @@ function renderEmployerDashboard() {
   }
 }
 
-// ========================================
+// 
 // ADMIN DASHBOARD
-// ========================================
+// 
 
 function renderAdminDashboard() {
   const pending = jobs.filter(job => job.status === "Pending");
@@ -728,9 +723,9 @@ function renderAdminDashboard() {
   }
 }
 
-// ========================================
+// 
 // ADMIN ACTIONS
-// ========================================
+// 
 
 function approveJob(id) {
   if (currentRole !== "admin") return;
@@ -783,9 +778,9 @@ function deleteUser(id) {
   renderAll();
 }
 
-// ========================================
+// 
 // STATUS DISPLAY
-// ========================================
+// 
 
 function statusBadge(status) {
   let className = "status";
@@ -802,9 +797,9 @@ function statusBadge(status) {
   return `<span class="${className}">${escapeHTML(status)}</span>`;
 }
 
-// ========================================
+// 
 // ROLE SWITCHING
-// ========================================
+// 
 
 
 function switchRole(role) {
@@ -859,9 +854,9 @@ roleSelect.addEventListener("change", function() {
 });
 
 
-// ========================================
+// 
 // EVENT HANDLING
-// ========================================
+// 
 
 // Handle buttons inside job cards and dashboard sections.
 document.addEventListener("click", function(event) {
@@ -948,9 +943,9 @@ document.addEventListener("change", function(event) {
   renderAll();
 });
 
-// ========================================
+// 
 // STATISTICS
-// ========================================
+// 
 
 function renderStatistics() {
   document.getElementById("totalJobs").textContent =
@@ -970,9 +965,9 @@ function renderStatistics() {
     users.length;
 }
 
-// ========================================
+// 
 // RENDER EVERYTHING
-// ========================================
+// 
 
 function renderAll() {
   renderJobs();
@@ -991,9 +986,9 @@ function renderAll() {
   }
 }
 
-// ========================================
+// 
 // MOBILE NAVIGATION
-// ========================================
+// 
 
 document.getElementById("menuToggle").addEventListener("click", () => {
   document.getElementById("mainNav").classList.toggle("open");
@@ -1022,9 +1017,9 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// ========================================
+// 
 // START APPLICATION
-// ========================================
+// 
 
 persistAll();
 switchRole("seeker");
